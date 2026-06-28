@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <!--
+    Dymon Coventry Smart Navigator
+    Designed and developed by Premsingh Padya
+
+    Why this page exists:
+    This is the customer-facing shell for the indoor wayfinding prototype. The
+    interface is intentionally built as a step-by-step concierge so a guest is
+    never asked to understand the whole building at once.
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b40016">
+  <meta name="description" content="A graph-based indoor wayfinding prototype for Dymon Storage Coventry, designed by Premsingh Padya.">
+  <meta name="author" content="Premsingh Padya">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Dymon Coventry Smart Navigator | Premsingh Padya</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to navigator</a>
+
+  <div class="background-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-lockup" aria-label="Dymon Coventry Smart Navigator">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <div>
+        <p class="eyebrow">323 Coventry Road</p>
+        <h1>Smart Navigator</h1>
+      </div>
+    </div>
+
+    <div class="header-actions" aria-label="Display and app controls">
+      <button id="audioToggle" class="icon-button" type="button" aria-pressed="true" title="Turn spoken guidance on or off">
+        <span aria-hidden="true">🔊</span>
+        <span class="sr-only">Spoken guidance is on</span>
+      </button>
+      <button id="contrastToggle" class="icon-button" type="button" aria-pressed="false" title="Toggle high contrast">
+        <span aria-hidden="true">◐</span>
+        <span class="sr-only">High contrast is off</span>
+      </button>
+      <button id="textSizeToggle" class="icon-button" type="button" aria-pressed="false" title="Toggle larger text">
+        <span aria-hidden="true">Aa</span>
+        <span class="sr-only">Large text is off</span>
+      </button>
+      <button id="installButton" class="install-button hidden" type="button">Install app</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell" tabindex="-1">
+    <aside class="progress-panel" aria-label="Navigator progress">
+      <div class="facility-status-card">
+        <span id="openStatusDot" class="status-dot" aria-hidden="true"></span>
+        <div>
+          <p id="openStatusText" class="status-title">Checking office hours…</p>
+          <p id="facilityClock" class="status-detail">Ottawa time</p>
+        </div>
+      </div>
+
+      <ol id="progressList" class="progress-list">
+        <li data-progress="welcome" class="current"><span>1</span> Welcome</li>
+        <li data-progress="location"><span>2</span> Confirm location</li>
+        <li data-progress="starting-point"><span>3</span> Prepare</li>
+        <li data-progress="unit"><span>4</span> Find unit</li>
+        <li data-progress="route"><span>5</span> Navigate</li>
+      </ol>
+
+      <div class="creator-card">
+        <p class="eyebrow">Concept & development</p>
+        <strong>Premsingh Padya</strong>
+        <p>Graph-based indoor wayfinding prototype</p>
+      </div>
+    </aside>
+
+    <section class="content-panel" aria-live="polite">
+      <!-- Step 1: asking for a name makes the interaction feel like a concierge, not a form. -->
+      <section id="step-welcome" class="step active" data-step="welcome" aria-labelledby="welcomeTitle">
+        <div class="step-heading">
+          <span class="step-kicker">Welcome</span>
+          <h2 id="welcomeTitle">Let’s help you find your unit.</h2>
+          <p>This guide provides spoken and visual directions from the elevator lobby to a unit on Floor 1 or Floor 2.</p>
+        </div>
+
+        <form id="nameForm" novalidate>
+          <label for="guestName">May I have your name, please?</label>
+          <div class="input-shell">
+            <input id="guestName" name="guestName" type="text" autocomplete="name" maxlength="60" placeholder="Enter your name" required>
+          </div>
+          <p id="nameError" class="field-message error-message" role="alert"></p>
+          <button class="primary-button" type="submit">Continue</button>
+        </form>
+
+        <p class="privacy-note">Your name is used only during this browser session and is not sent to a server.</p>
+      </section>
+
+      <!-- Step 2: location confirmation prevents a remote user from mistaking indoor directions for driving directions. -->
+      <section id="step-location" class="step" data-step="location" aria-labelledby="locationTitle" hidden>
+        <div class="step-heading">
+          <span class="step-kicker">Location check</span>
+          <h2 id="locationTitle">Hello, <span id="guestGreeting">Guest</span>.</h2>
+          <p>Are you currently at <strong>Dymon Storage, 323 Coventry Road, Ottawa</strong>?</p>
+        </div>
+
+        <div class="button-grid two-column">
+          <button id="locationYes" class="primary-button" type="button">Yes, I am at the facility</button>
+          <button id="locationNo" class="secondary-button" type="button">No, show driving directions</button>
+        </div>
+
+        <div id="mapsPanel" class="notice-card information hidden" role="status">
+          <h3>Reach the facility first</h3>
+          <p>Indoor navigation begins after you arrive at 323 Coventry Road.</p>
+          <a id="mapsLink" class="text-link" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+        </div>
+      </section>
+
+      <!-- Step 3: the choices are created from facility.json so office-hour rules stay editable. -->
+      <section id="step-starting-point" class="step" data-step="starting-point" aria-labelledby="startingPointTitle" hidden>
+        <div class="step-heading">
+          <span id="hoursModeLabel" class="step-kicker">Facility access</span>
+          <h2 id="startingPointTitle">Where are you now?</h2>
+          <p id="startingPointIntro">Choose the location that best matches where you are standing.</p>
+        </div>
+
+        <div id="afterHoursPanel" class="notice-card warning hidden">
+          <h3>After-hours access</h3>
+          <ol id="afterHoursList" class="instruction-list"></ol>
+        </div>
+
+        <div id="startingPointOptions" class="choice-list" role="list"></div>
+      </section>
+
+      <!-- Step 4: preparation separates carts, loading access, and keypad steps from the actual route. -->
+      <section id="step-preparation" class="step" data-step="starting-point" aria-labelledby="preparationTitle" hidden>
+        <div class="step-heading">
+          <span class="step-kicker">Preparation</span>
+          <h2 id="preparationTitle">Before you start navigating</h2>
+          <p id="selectedPointSummary"></p>
+        </div>
+
+        <!--
+          The animated access journey explains the route from the guest's
+          current position to the elevator lobby/keypad before unit routing.
+          It is a simplified orientation diagram, not an emergency plan.
+        -->
+        <div class="access-motion-card">
+          <div class="access-motion-header">
+            <div>
+              <span class="step-kicker">Animated access journey</span>
+              <h3>Follow the moving marker</h3>
+            </div>
+            <span class="motion-live-badge"><i aria-hidden="true"></i> Motion guide</span>
+          </div>
+          <div class="access-motion-viewport">
+            <svg id="accessMotionMap" role="img" aria-labelledby="accessMotionTitle accessMotionDescription"></svg>
+          </div>
+          <p id="accessMotionCaption" class="access-motion-caption"></p>
+          <ol id="accessMotionLegend" class="access-motion-legend" aria-label="Access journey stops"></ol>
+        </div>
+
+        <div id="accessSpecialNotice" class="notice-card warning hidden" role="status"></div>
+
+        <div class="instruction-card preparation-instruction-card">
+          <div class="instruction-card-heading">
+            <span aria-hidden="true">➜</span>
+            <div>
+              <h3>Entry and preparation instructions</h3>
+              <p>Complete these steps before entering a unit corridor.</p>
+            </div>
+          </div>
+          <ol id="preparationList" class="instruction-list numbered"></ol>
+        </div>
+
+        <div class="notice-card washroom">
+          <div class="notice-icon" aria-hidden="true">🚻</div>
+          <div>
+            <h3>Washroom reminder</h3>
+            <ul id="washroomList" class="plain-list"></ul>
+          </div>
+        </div>
+
+        <div class="notice-card safety">
+          <div class="notice-icon" aria-hidden="true">ⓘ</div>
+          <div>
+            <h3>Before continuing</h3>
+            <p>For a secured Floor 1 unit, use the front keypad immediately before the M Street doors. Enter the five-digit code followed by # on that keypad only. Never type or save the code in this website.</p>
+          </div>
+        </div>
+
+        <button id="readyForUnit" class="primary-button" type="button">I am ready to find my unit</button>
+      </section>
+
+      <!-- Step 5: live validation catches impossible formats before the routing engine runs. -->
+      <section id="step-unit" class="step" data-step="unit" aria-labelledby="unitTitle" hidden>
+        <div class="step-heading">
+          <span class="step-kicker">Unit lookup</span>
+          <h2 id="unitTitle">Enter the unit number.</h2>
+          <p>Use the number printed on the unit door, such as <strong>A101</strong>, <strong>A201</strong>, <strong>N223</strong>, or <strong>DM101</strong>.</p>
+        </div>
+
+        <div class="lease-format-note">
+          <strong>Lease document note</strong>
+          <p>If your lease shows <code>A0101</code>, ignore the zero immediately after the letter and enter <code>A101</code>. For <code>A0201</code>, enter <code>A201</code>.</p>
+        </div>
+
+        <div class="lease-format-note row-split-note">
+          <strong>A–E row direction note</strong>
+          <p>These rows restart at M Street. Floor 1 uses <code>101–120</code> toward the left and <code>121–146</code> toward the right. Floor 2 uses <code>201–220</code> toward the left and <code>221–246</code> toward the right. The highlighted map will select the correct half automatically.</p>
+        </div>
+
+        <form id="unitForm" novalidate>
+          <label for="unitInput">Unit number</label>
+          <div class="input-shell unit-input-shell">
+            <input id="unitInput" name="unitInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Example: A101" aria-describedby="unitHint unitError" required>
+            <button id="clearUnitButton" class="input-action hidden" type="button" aria-label="Clear unit number">×</button>
+          </div>
+          <p id="unitHint" class="field-message">Use one row letter plus three digits. Floor 2 includes N and O. Floor 2 DM mini units are shown before the elevators, but their exact number range still needs verification.</p>
+          <p id="unitError" class="field-message error-message" role="alert"></p>
+          <p id="unitCorrection" class="field-message success-message" role="status"></p>
+
+          <button id="calculateButton" class="primary-button" type="submit" disabled>Calculate shortest route</button>
+        </form>
+
+        <div id="unitAccessPreview" class="unit-access-preview hidden" role="status" aria-live="polite"></div>
+
+        <div class="recent-searches" id="recentSearchesSection" hidden>
+          <h3>Recent searches on this device</h3>
+          <div id="recentSearches" class="chip-list"></div>
+        </div>
+      </section>
+
+      <!-- Step 6: the visualizer gives honest progress feedback while JSON and the graph are processed. -->
+      <section id="step-calculating" class="step" data-step="route" aria-labelledby="calculatingTitle" hidden>
+        <div class="calculation-panel">
+          <div class="route-spinner" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="step-kicker">Routing engine</span>
+          <h2 id="calculatingTitle">Calculating the shortest walkable route…</h2>
+          <p id="calculationStatus" role="status">Loading the selected floor graph.</p>
+          <div class="progress-track" aria-hidden="true"><div id="calculationProgress"></div></div>
+        </div>
+      </section>
+
+      <!-- Step 7: text, audio, and SVG are shown together so guests can use the format that works best for them. -->
+      <section id="step-route" class="step route-step" data-step="route" aria-labelledby="routeTitle" hidden>
+        <div class="route-header">
+          <div>
+            <span class="step-kicker">Shortest route found</span>
+            <h2 id="routeTitle">Directions to <span id="routeUnit">your unit</span></h2>
+            <p id="routeSummary"></p>
+          </div>
+          <div class="route-header-actions">
+            <button id="replayAudio" class="secondary-button compact" type="button">🔊 Replay</button>
+            <button id="stopAudio" class="ghost-button compact" type="button">Stop audio</button>
+          </div>
+        </div>
+
+        <div class="route-layout">
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div>
+                <strong id="mapFloorTitle">Floor map</strong>
+                <span>Route highlighted in red • swipe the map on mobile</span>
+              </div>
+              <button id="fitMapButton" class="ghost-button compact" type="button">Fit map</button>
+            </div>
+            <div id="mapViewport" class="map-viewport" tabindex="0" aria-label="Interactive floor map">
+              <svg id="floorMap" role="img" aria-labelledby="mapTitle mapDescription"></svg>
+            </div>
+            <p class="map-disclaimer">Prototype wayfinding map only. Not an emergency or evacuation map.</p>
+          </div>
+
+          <div class="directions-card">
+            <div class="destination-badge">
+              <span id="floorBadge">Floor</span>
+              <strong id="destinationUnit">Unit</strong>
+            </div>
+            <ol id="directionsList" class="turn-list"></ol>
+
+            <div id="parityNotice" class="notice-card direction-side"></div>
+
+            <details class="route-details">
+              <summary>Technical route details</summary>
+              <dl>
+                <div><dt>Algorithm</dt><dd>Dijkstra shortest path</dd></div>
+                <div><dt>Estimated indoor distance</dt><dd id="routeDistance">—</dd></div>
+                <div><dt>Graph nodes</dt><dd id="routeNodeCount">—</dd></div>
+                <div><dt>Starting point</dt><dd>Elevator lobby</dd></div>
+              </dl>
+            </details>
+          </div>
+        </div>
+
+        <div class="route-footer-actions">
+          <button id="newSearchButton" class="primary-button" type="button">Find another unit</button>
+          <button id="startOverButton" class="secondary-button" type="button">Start over</button>
+        </div>
+
+        <div class="notice-card washroom compact-notice">
+          <div class="notice-icon" aria-hidden="true">🚻</div>
+          <div>
+            <h3>Washrooms</h3>
+            <p>Two are to the left of the elevator lobby at the back. One is in the front office during office hours.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- This message appears when a required data file cannot be loaded. -->
+      <section id="step-fatal-error" class="step" aria-labelledby="fatalErrorTitle" hidden>
+        <div class="notice-card danger">
+          <h2 id="fatalErrorTitle">The navigator could not start.</h2>
+          <p id="fatalErrorMessage">A required configuration file could not be loaded.</p>
+          <button class="primary-button" type="button" onclick="window.location.reload()">Reload application</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Designed and developed by Premsingh Padya.</strong> Independent prototype for portfolio and internal demonstration purposes.</p>
+    <p>This tool does not replace posted signs, staff instructions, or emergency procedures.</p>
+  </footer>
+
+  <div id="toastRegion" class="toast-region" aria-live="assertive" aria-atomic="true"></div>
+  <div id="screenReaderStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-message">JavaScript is required because the shortest-path routing engine runs in your browser.</div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

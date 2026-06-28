@@ -1,0 +1,406 @@
+/*
+ * Dymon Coventry Smart Navigator
+ * Designed and developed by Premsingh Padya
+ *
+ * Purpose of this file:
+ * The base stylesheet establishes the colour system, typography, page layout,
+ * accessibility helpers, and global controls. Component-specific styles live
+ * in components.css so future changes are easier to find and explain.
+ */
+
+:root {
+  --brand-red: #b40016;
+  --brand-red-dark: #850011;
+  --brand-red-soft: #fff0f2;
+  --charcoal: #1d1f23;
+  --charcoal-2: #2a2e34;
+  --ink: #25282d;
+  --muted: #666d76;
+  --line: #dde1e6;
+  --line-strong: #c8cdd4;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-3: #eef1f4;
+  --success: #16714c;
+  --success-soft: #edf9f4;
+  --warning: #8a5600;
+  --warning-soft: #fff7e7;
+  --danger: #a40014;
+  --danger-soft: #fff0f2;
+  --information: #145d88;
+  --information-soft: #edf7fd;
+  --gold: #b58a3a;
+  --shadow-sm: 0 6px 20px rgba(20, 25, 32, 0.08);
+  --shadow-md: 0 18px 55px rgba(20, 25, 32, 0.14);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --focus-ring: 0 0 0 4px rgba(180, 0, 22, 0.18);
+  --content-width: 1240px;
+  --header-height: 84px;
+  --transition: 180ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(180, 0, 22, 0.08), transparent 28rem),
+    radial-gradient(circle at 90% 14%, rgba(181, 138, 58, 0.08), transparent 30rem),
+    linear-gradient(180deg, #f9fafb 0%, #eef1f4 100%);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+body.high-contrast {
+  --brand-red: #d6001c;
+  --brand-red-dark: #9d0015;
+  --ink: #000000;
+  --muted: #2f343a;
+  --line: #777d85;
+  --line-strong: #3d4248;
+  --surface-2: #ffffff;
+  background: #ffffff;
+}
+
+body.large-text {
+  font-size: 118%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand-red);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--charcoal);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+code {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-3);
+  padding: 0.1rem 0.35rem;
+  color: var(--charcoal);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  transform: translateY(-160%);
+  border-radius: 8px;
+  background: var(--charcoal);
+  color: #ffffff;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(29, 31, 35, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 31, 35, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  min-height: var(--header-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(200, 205, 212, 0.8);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 14px max(20px, env(safe-area-inset-left)) 14px max(20px, env(safe-area-inset-right));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.brand-lockup {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--brand-red), var(--brand-red-dark));
+  box-shadow: 0 8px 18px rgba(180, 0, 22, 0.22);
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.eyebrow,
+.step-kicker {
+  margin: 0 0 0.2rem;
+  color: var(--brand-red);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.app-shell {
+  display: grid;
+  width: min(var(--content-width), calc(100% - 32px));
+  min-height: calc(100vh - var(--header-height) - 150px);
+  margin: 28px auto;
+  grid-template-columns: minmax(230px, 0.32fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.progress-panel,
+.content-panel {
+  border: 1px solid rgba(221, 225, 230, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-md);
+}
+
+.progress-panel {
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+  align-self: start;
+  min-height: 520px;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.content-panel {
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.step {
+  min-height: 420px;
+  animation: step-in 300ms ease both;
+}
+
+.step.active {
+  display: block;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-heading {
+  max-width: 760px;
+  margin-bottom: 30px;
+}
+
+.step-heading > p {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+
+.site-footer {
+  display: flex;
+  width: min(var(--content-width), calc(100% - 32px));
+  margin: 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.site-footer p {
+  max-width: 560px;
+  margin: 0;
+}
+
+.noscript-message {
+  position: fixed;
+  inset: auto 20px 20px;
+  z-index: 500;
+  border: 2px solid var(--danger);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 16px;
+  box-shadow: var(--shadow-md);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Version 1.1 ambient background
+ * Purpose: add visual depth without distracting from directions. The movement
+ * is disabled automatically when the guest prefers reduced motion.
+ */
+.background-grid::before,
+.background-grid::after {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  content: "";
+  filter: blur(8px);
+  opacity: 0.34;
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+.background-grid::before {
+  top: -13rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(180, 0, 22, 0.25), transparent 68%);
+}
+
+.background-grid::after {
+  right: -11rem;
+  bottom: -15rem;
+  background: radial-gradient(circle, rgba(181, 138, 58, 0.24), transparent 68%);
+  animation-delay: -7s;
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-1rem, -0.5rem, 0) scale(0.96); }
+  to { transform: translate3d(2rem, 1.5rem, 0) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

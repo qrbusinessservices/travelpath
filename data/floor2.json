@@ -1,0 +1,734 @@
+{
+  "_meta": {
+    "project": "Dymon Coventry Smart Navigator",
+    "author": "Premsingh Padya",
+    "purpose": "Floor 2 is modeled as a weighted graph from the hand-drawn plan supplied by Premsingh Padya. Intersections are nodes and walkable corridor sections are edges.",
+    "sourceDrawing": "docs/source-floor2-plan.jpeg",
+    "layoutInterpretation": "A through G and L run horizontally across H, M, and I. M is the center. H is the left edge, I is the right edge of the main block, J is the short lower-right row, K is aligned above J, N connects J to K, and O is the far-right vertical corridor.",
+    "verificationRequired": "Exact physical distances, Floor 2 DM unit numbers, and every row range must be verified by authorized facility management before customer deployment.",
+    "streetNaming": "Ottawa street names are friendly display aliases chosen for this prototype. Row letters remain the authoritative unit identifiers."
+  },
+  "floor": 2,
+  "displayName": "Second Floor / Floor 2",
+  "unitNumberBand": {
+    "minimum": 201,
+    "maximum": 246,
+    "firstDigit": "2"
+  },
+  "requiresGroundFloorGateCode": false,
+  "defaultStartNode": "ELEVATOR_LOBBY",
+  "viewBox": {
+    "width": 1100,
+    "height": 760
+  },
+  "nodes": [
+    {
+      "id": "L_H",
+      "x": 120,
+      "y": 110,
+      "label": "L and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "L_M",
+      "x": 500,
+      "y": 110,
+      "label": "L and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "L_I",
+      "x": 700,
+      "y": 110,
+      "label": "L and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "G_H",
+      "x": 120,
+      "y": 180,
+      "label": "G and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "G_M",
+      "x": 500,
+      "y": 180,
+      "label": "G and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "G_I",
+      "x": 700,
+      "y": 180,
+      "label": "G and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "F_H",
+      "x": 120,
+      "y": 250,
+      "label": "F and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "F_M",
+      "x": 500,
+      "y": 250,
+      "label": "F and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "F_I",
+      "x": 700,
+      "y": 250,
+      "label": "F and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "E_H",
+      "x": 120,
+      "y": 320,
+      "label": "E and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "E_M",
+      "x": 500,
+      "y": 320,
+      "label": "E and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "E_I",
+      "x": 700,
+      "y": 320,
+      "label": "E and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "D_H",
+      "x": 120,
+      "y": 390,
+      "label": "D and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "D_M",
+      "x": 500,
+      "y": 390,
+      "label": "D and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "D_I",
+      "x": 700,
+      "y": 390,
+      "label": "D and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "C_H",
+      "x": 120,
+      "y": 460,
+      "label": "C and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "C_M",
+      "x": 500,
+      "y": 460,
+      "label": "C and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "C_I",
+      "x": 700,
+      "y": 460,
+      "label": "C and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "B_H",
+      "x": 120,
+      "y": 530,
+      "label": "B and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "B_M",
+      "x": 500,
+      "y": 530,
+      "label": "B and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "B_I",
+      "x": 700,
+      "y": 530,
+      "label": "B and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "A_H",
+      "x": 120,
+      "y": 600,
+      "label": "A and H intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "A_M",
+      "x": 500,
+      "y": 600,
+      "label": "A and M intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "A_I",
+      "x": 700,
+      "y": 600,
+      "label": "A and I intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "ELEVATOR_LOBBY",
+      "x": 500,
+      "y": 690,
+      "label": "Floor 2 elevator lobby",
+      "kind": "start"
+    },
+    {
+      "id": "ELEVATOR_1",
+      "x": 455,
+      "y": 720,
+      "label": "Elevator 1",
+      "kind": "landmark"
+    },
+    {
+      "id": "ELEVATOR_2",
+      "x": 545,
+      "y": 720,
+      "label": "Elevator 2",
+      "kind": "landmark"
+    },
+    {
+      "id": "DM2_START",
+      "x": 315,
+      "y": 660,
+      "label": "Floor 2 mini-unit area start",
+      "kind": "landmark"
+    },
+    {
+      "id": "DM2_END",
+      "x": 430,
+      "y": 660,
+      "label": "Floor 2 mini-unit area end",
+      "kind": "landmark"
+    },
+    {
+      "id": "N_J",
+      "x": 850,
+      "y": 600,
+      "label": "J end and N start",
+      "kind": "intersection"
+    },
+    {
+      "id": "N_K",
+      "x": 850,
+      "y": 180,
+      "label": "N end and K middle",
+      "kind": "intersection"
+    },
+    {
+      "id": "O_BOTTOM",
+      "x": 1020,
+      "y": 600,
+      "label": "O start",
+      "kind": "endpoint"
+    },
+    {
+      "id": "O_K",
+      "x": 1020,
+      "y": 180,
+      "label": "K end and O intersection",
+      "kind": "intersection"
+    },
+    {
+      "id": "O_TOP",
+      "x": 1020,
+      "y": 110,
+      "label": "O end",
+      "kind": "endpoint"
+    }
+  ],
+  "walkways": [
+    {
+      "from": "ELEVATOR_1",
+      "to": "ELEVATOR_LOBBY",
+      "label": "Elevator 1 exit"
+    },
+    {
+      "from": "ELEVATOR_2",
+      "to": "ELEVATOR_LOBBY",
+      "label": "Elevator 2 exit"
+    },
+    {
+      "from": "ELEVATOR_LOBBY",
+      "to": "A_M",
+      "label": "Elevator-to-M approach"
+    },
+    {
+      "from": "DM2_START",
+      "to": "DM2_END",
+      "label": "Floor 2 mini-unit area before elevators"
+    },
+    {
+      "from": "DM2_END",
+      "to": "ELEVATOR_LOBBY",
+      "label": "Mini-unit area to elevator lobby"
+    },
+    {
+      "from": "N_J",
+      "to": "O_BOTTOM",
+      "label": "J-to-O lower connector"
+    },
+    {
+      "from": "L_I",
+      "to": "O_TOP",
+      "label": "L-to-O upper connector"
+    }
+  ],
+  "streets": {
+    "A": {
+      "path": [
+        "A_H",
+        "A_M",
+        "A_I"
+      ],
+      "direction": "split-from-center",
+      "description": "A Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Aviation Parkway",
+      "mapLabel": "A \u00b7 Aviation",
+      "numberingModel": "split-from-center",
+      "numberingNote": "A201\u2013A220 begin at M and continue toward H on the left. A221\u2013A246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "A_M",
+            "A_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "A_M",
+            "A_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "B": {
+      "path": [
+        "B_H",
+        "B_M",
+        "B_I"
+      ],
+      "direction": "split-from-center",
+      "description": "B Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Bank Street",
+      "mapLabel": "B \u00b7 Bank",
+      "numberingModel": "split-from-center",
+      "numberingNote": "B201\u2013B220 begin at M and continue toward H on the left. B221\u2013B246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "B_M",
+            "B_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "B_M",
+            "B_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "C": {
+      "path": [
+        "C_H",
+        "C_M",
+        "C_I"
+      ],
+      "direction": "split-from-center",
+      "description": "C Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Carling Avenue",
+      "mapLabel": "C \u00b7 Carling",
+      "numberingModel": "split-from-center",
+      "numberingNote": "C201\u2013C220 begin at M and continue toward H on the left. C221\u2013C246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "C_M",
+            "C_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "C_M",
+            "C_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "D": {
+      "path": [
+        "D_H",
+        "D_M",
+        "D_I"
+      ],
+      "direction": "split-from-center",
+      "description": "D Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Dalhousie Street",
+      "mapLabel": "D \u00b7 Dalhousie",
+      "numberingModel": "split-from-center",
+      "numberingNote": "D201\u2013D220 begin at M and continue toward H on the left. D221\u2013D246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "D_M",
+            "D_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "D_M",
+            "D_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "E": {
+      "path": [
+        "E_H",
+        "E_M",
+        "E_I"
+      ],
+      "direction": "split-from-center",
+      "description": "E Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Elgin Street",
+      "mapLabel": "E \u00b7 Elgin",
+      "numberingModel": "split-from-center",
+      "numberingNote": "E201\u2013E220 begin at M and continue toward H on the left. E221\u2013E246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "E_M",
+            "E_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "E_M",
+            "E_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "F": {
+      "path": [
+        "F_H",
+        "F_M",
+        "F_I"
+      ],
+      "direction": "split-from-center",
+      "description": "F Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Fisher Avenue",
+      "mapLabel": "F \u00b7 Fisher",
+      "numberingModel": "split-from-center",
+      "numberingNote": "F201\u2013F220 begin at M and continue toward H on the left. F221\u2013F246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "F_M",
+            "F_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "F_M",
+            "F_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "G": {
+      "path": [
+        "G_H",
+        "G_M",
+        "G_I"
+      ],
+      "direction": "split-from-center",
+      "description": "G Row runs from H through M to I and restarts its numbering at M Street.",
+      "streetName": "Gladstone Avenue",
+      "mapLabel": "G \u00b7 Gladstone",
+      "numberingModel": "split-from-center",
+      "numberingNote": "G201\u2013G220 begin at M and continue toward H on the left. G221\u2013G246 restart at M and continue toward I on the right. Facing away from M, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "numberingBranches": [
+        {
+          "id": "center-to-left",
+          "label": "from M toward H at the left end",
+          "path": [
+            "G_M",
+            "G_H"
+          ],
+          "minimum": 201,
+          "maximum": 220,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        },
+        {
+          "id": "center-to-right",
+          "label": "from M toward I at the right end",
+          "path": [
+            "G_M",
+            "G_I"
+          ],
+          "minimum": 221,
+          "maximum": 246,
+          "pairedDoors": true,
+          "oddSide": "left",
+          "evenSide": "right"
+        }
+      ],
+      "showAtStart": true
+    },
+    "L": {
+      "path": [
+        "L_H",
+        "L_M",
+        "L_I"
+      ],
+      "direction": "start-to-end",
+      "description": "L Row starts from the H end on the left side and continues across toward I. Its numbering begins at H instead of M.",
+      "streetName": "Lyon Street",
+      "mapLabel": "L \u00b7 Lyon",
+      "numberingModel": "continuous-from-left",
+      "numberingNote": "L201 begins at the H end of the row and numbering continues across the row toward I. When facing from H toward I, odd-numbered doors are on the left and even-numbered doors are on the right.",
+      "showAtStart": true
+    },
+    "H": {
+      "path": [
+        "A_H",
+        "B_H",
+        "C_H",
+        "D_H",
+        "E_H",
+        "F_H",
+        "G_H",
+        "L_H"
+      ],
+      "direction": "start-to-end",
+      "description": "Runs upward along the left end of A through L.",
+      "streetName": "Heron Road",
+      "mapLabel": "H \u00b7 Heron",
+      "showAtStart": true
+    },
+    "I": {
+      "path": [
+        "A_I",
+        "B_I",
+        "C_I",
+        "D_I",
+        "E_I",
+        "F_I",
+        "G_I",
+        "L_I"
+      ],
+      "direction": "start-to-end",
+      "description": "Runs upward along the right end of A through L.",
+      "streetName": "Industrial Avenue",
+      "mapLabel": "I \u00b7 Industrial",
+      "showAtStart": true
+    },
+    "J": {
+      "path": [
+        "A_I",
+        "N_J"
+      ],
+      "direction": "start-to-end",
+      "description": "Short lower-right row from I to N. Configured only through J213.",
+      "streetName": "Jeanne d'Arc Boulevard",
+      "mapLabel": "J \u00b7 Jeanne d'Arc",
+      "showAtStart": true
+    },
+    "K": {
+      "path": [
+        "G_I",
+        "N_K",
+        "O_K"
+      ],
+      "direction": "start-to-end",
+      "description": "Upper-right row aligned above J, running from I through N to O.",
+      "streetName": "Kent Street",
+      "mapLabel": "K \u00b7 Kent",
+      "showAtStart": true
+    },
+    "M": {
+      "path": [
+        "A_M",
+        "B_M",
+        "C_M",
+        "D_M",
+        "E_M",
+        "F_M",
+        "G_M"
+      ],
+      "direction": "start-to-end",
+      "description": "Central corridor crossing A through G only. There is no direct link from M to L.",
+      "streetName": "Metcalfe Street",
+      "mapLabel": "M \u00b7 Metcalfe",
+      "showAtStart": true
+    },
+    "N": {
+      "path": [
+        "N_J",
+        "N_K"
+      ],
+      "direction": "start-to-end",
+      "description": "Straight corridor between J and K in the right-side annex.",
+      "streetName": "Navan Road",
+      "mapLabel": "N \u00b7 Navan",
+      "showAtStart": true
+    },
+    "O": {
+      "path": [
+        "O_BOTTOM",
+        "O_K",
+        "O_TOP"
+      ],
+      "direction": "start-to-end",
+      "description": "Far-right corridor beside J, N, and K.",
+      "streetName": "O'Connor Street",
+      "mapLabel": "O \u00b7 O'Connor",
+      "showAtStart": true
+    }
+  },
+  "miniUnitArea": {
+    "location": "Before the two elevators on Floor 2",
+    "path": [
+      "DM2_START",
+      "DM2_END"
+    ],
+    "numberRangeStatus": "Not supplied \u2014 do not enable DM2 unit lookup until the exact range is verified.",
+    "note": "The map displays the Floor 2 mini-unit area, but the customer search intentionally does not guess its unit-number range."
+  },
+  "landmarks": [
+    {
+      "node": "ELEVATOR_1",
+      "label": "Elevator 1"
+    },
+    {
+      "node": "ELEVATOR_2",
+      "label": "Elevator 2"
+    },
+    {
+      "node": "ELEVATOR_LOBBY",
+      "label": "Floor 2 Elevator Lobby"
+    },
+    {
+      "node": "DM2_END",
+      "label": "Floor 2 DM Mini Units \u2014 range to verify"
+    }
+  ]
+}

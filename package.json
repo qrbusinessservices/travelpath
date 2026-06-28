@@ -1,0 +1,14 @@
+{
+  "name": "dymon-coventry-smart-navigator-premsingh-padya",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "description": "Graph-based indoor wayfinding prototype designed and developed by Premsingh Padya.",
+  "author": "Premsingh Padya",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-project.mjs",
+    "check": "npm run validate && npm test",
+    "serve": "node scripts/static-server.mjs"
+  }
+}

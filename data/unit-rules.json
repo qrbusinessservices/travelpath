@@ -1,0 +1,157 @@
+{
+  "_meta": {
+    "author": "Premsingh Padya",
+    "purpose": "Validation rules are separated from the interface so floor ranges can be corrected without changing customer-facing code."
+  },
+  "allowedRows": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O"
+  ],
+  "acceptedExamples": [
+    "A101",
+    "K145",
+    "M146",
+    "A201",
+    "J213",
+    "N223",
+    "O246",
+    "DM101"
+  ],
+  "leaseExamples": [
+    {
+      "leaseFormat": "A0101",
+      "doorFormat": "A101"
+    },
+    {
+      "leaseFormat": "A0201",
+      "doorFormat": "A201"
+    }
+  ],
+  "floorRules": {
+    "1": {
+      "firstDigit": "1",
+      "defaultMinimum": 101,
+      "defaultMaximum": 146,
+      "rowOverrides": {
+        "K": {
+          "minimum": 101,
+          "maximum": 145
+        }
+      },
+      "allowedRows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M"
+      ]
+    },
+    "2": {
+      "firstDigit": "2",
+      "defaultMinimum": 201,
+      "defaultMaximum": 246,
+      "rowOverrides": {
+        "J": {
+          "minimum": 201,
+          "maximum": 213
+        }
+      },
+      "allowedRows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O"
+      ]
+    }
+  },
+  "miniUnits": {
+    "prefix": "DM",
+    "floor": 1,
+    "minimum": 101,
+    "maximum": 113,
+    "outsideGateMaximum": 106,
+    "insideFrontRowMinimum": 107,
+    "insideFrontRowMaximum": 113
+  },
+  "splitRows": {
+    "doorSides": {
+      "facing": "from M Street outward along the selected half-row",
+      "odd": "left",
+      "even": "right"
+    },
+    "floor1": {
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "centerToLeft": {
+        "minimum": 101,
+        "maximum": 120
+      },
+      "centerToRight": {
+        "minimum": 121,
+        "maximum": 146
+      }
+    },
+    "floor2": {
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "L"
+      ],
+      "centerToLeft": {
+        "minimum": 201,
+        "maximum": 220
+      },
+      "centerToRight": {
+        "minimum": 221,
+        "maximum": 246
+      }
+    }
+  },
+  "secondFloorMiniUnits": {
+    "location": "Before the two elevators on Floor 2",
+    "status": "range-pending",
+    "message": "Floor 2 DM mini units are mapped before the elevators, but their exact unit-number range has not yet been supplied or verified."
+  }
+}

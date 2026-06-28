@@ -1,0 +1,10 @@
+Copyright (c) 2026 Premsingh Padya. All rights reserved.
+
+This source code and associated documentation are provided as an independent
+prototype for portfolio, evaluation, and authorized internal demonstration.
+No right is granted to represent this prototype as an official DYMON product,
+emergency map, security system, or customer service without written approval
+from the relevant rights holders and facility management.
+
+DYMON and any related names or marks belong to their respective owners. No
+endorsement or affiliation is implied.

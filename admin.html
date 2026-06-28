@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <!-- Configuration inspector designed and developed by Premsingh Padya. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Premsingh Padya">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Configuration Inspector | Premsingh Padya</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .admin-shell{width:min(1100px,calc(100% - 32px));margin:32px auto}.admin-header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.admin-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:20px;box-shadow:var(--shadow-sm)}.admin-card.full{grid-column:1/-1}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{border-radius:12px;background:var(--surface-2);padding:14px}.metric strong{display:block;font-size:1.5rem}.validation-output{white-space:pre-wrap;font-family:Consolas,monospace;font-size:.86rem}.pass{color:var(--success)}.fail{color:var(--danger)}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px}.admin-note{border-left:4px solid var(--warning);padding:12px 14px;background:var(--warning-soft)}@media(max-width:760px){.admin-grid,.metric-grid{grid-template-columns:1fr}.admin-card.full{grid-column:auto}.admin-header{display:block}}
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">Developer utility</p>
+        <h1>Coventry Navigator Configuration Inspector</h1>
+        <p>Designed and developed by <strong>Premsingh Padya</strong>.</p>
+      </div>
+      <a class="secondary-button" href="index.html">Return to navigator</a>
+    </div>
+
+    <div class="admin-note">
+      <strong>Important:</strong> This page validates JSON relationships but cannot verify the physical building. Walk every route and confirm every unit range before public deployment.
+    </div>
+
+    <section class="admin-grid" aria-live="polite">
+      <article class="admin-card full">
+        <h2>Configuration health</h2>
+        <div id="metrics" class="metric-grid"></div>
+        <pre id="validationOutput" class="validation-output">Loading configuration…</pre>
+      </article>
+
+      <article class="admin-card">
+        <h2>Facility details</h2>
+        <dl id="facilityDetails" class="route-details"></dl>
+      </article>
+
+      <article class="admin-card">
+        <h2>Unit rules</h2>
+        <div id="unitRulesTable"></div>
+      </article>
+
+      <article class="admin-card full">
+        <h2>Floor graph summary</h2>
+        <div id="floorTables"></div>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

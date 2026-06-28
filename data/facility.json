@@ -1,0 +1,303 @@
+{
+  "_meta": {
+    "project": "Dymon Coventry Smart Navigator",
+    "author": "Premsingh Padya",
+    "purpose": "Central facility settings are kept here so routine details can be changed without rewriting the routing engine.",
+    "prototypeNotice": "This is an independent wayfinding prototype. It is not an official emergency, fire-safety, accessibility, or evacuation map."
+  },
+  "facilityName": "Dymon Storage \u2013 Coventry",
+  "shortName": "Coventry Navigator",
+  "address": {
+    "street": "323 Coventry Road",
+    "city": "Ottawa",
+    "province": "Ontario",
+    "postalCode": "K1K 3W9",
+    "country": "Canada"
+  },
+  "timeZone": "America/Toronto",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=323%20Coventry%20Road%20Ottawa%20Ontario",
+  "officeHours": {
+    "monday": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "tuesday": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "wednesday": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "thursday": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "friday": {
+      "open": "08:00",
+      "close": "21:00"
+    },
+    "saturday": {
+      "open": "09:00",
+      "close": "18:00"
+    },
+    "sunday": {
+      "open": "09:00",
+      "close": "18:00"
+    }
+  },
+  "startingPoints": [
+    {
+      "id": "office-entrance",
+      "number": 1,
+      "title": "Before the office entrance",
+      "shortTitle": "Office entrance",
+      "availableWhenOpen": true,
+      "availableWhenClosed": false,
+      "instructions": [
+        "Come inside through the front office entrance.",
+        "Walk straight through the office toward the elevator lobby at the back of the building.",
+        "The bay and cart area are on the left side of the elevator lobby. Take the carts or dollies you need.",
+        "Return to the elevator lobby after collecting the equipment.",
+        "Locate the front keypad immediately before the secured doors leading to M Street.",
+        "For a secured Floor 1 unit, enter your five-digit access code followed by the # key. The secured doors will open after the code is accepted. Never enter the code in this website.",
+        "DM101 to DM106 are outside the secured Floor 1 gate and do not require this keypad. Floor 2 guests proceed by elevator."
+      ],
+      "motionPath": [
+        "OFFICE_APPROACH",
+        "FRONT_OFFICE",
+        "ELEVATOR_LOBBY",
+        "BAY_CARTS",
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      "motionMessage": "Enter through the front office, collect carts from the bay, return to the elevator lobby, and use the front keypad before M Street by entering the five-digit code followed by # only when your unit requires secured Floor 1 access."
+    },
+    {
+      "id": "bay",
+      "number": 2,
+      "title": "At the front of the bay door",
+      "shortTitle": "Front of bay door",
+      "availableWhenOpen": true,
+      "availableWhenClosed": true,
+      "instructions": [
+        "If you are at the front of the bay door, enter your five-digit gate code followed by the # key at the bay keypad to enter into the bay.",
+        "Once inside the bay, take the carts or dollies you need.",
+        "Walk from the bay toward the entrance corridor and then continue to the elevator lobby.",
+        "Locate the front keypad immediately before the secured doors leading to M Street.",
+        "For a secured Floor 1 unit, enter your five-digit access code followed by the # key. The secured doors will open after the code is accepted. Never enter the code in this website.",
+        "DM101 to DM106 are outside the secured Floor 1 gate and do not require this keypad. Floor 2 guests proceed by elevator."
+      ],
+      "motionPath": [
+        "BAY_CARTS",
+        "FRONT_OFFICE",
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      "motionMessage": "If you are at the front of the bay door, type your five-digit gate code followed by # at the bay keypad to enter the bay, collect a cart or dolly, continue to the elevator lobby, and use the front keypad before M Street only for a secured Floor 1 unit."
+    },
+    {
+      "id": "in-bay",
+      "number": 3,
+      "title": "In the bay",
+      "shortTitle": "In the bay",
+      "availableWhenOpen": true,
+      "availableWhenClosed": true,
+      "instructions": [
+        "If you are already in the bay, take the carts or dollies you need.",
+        "Walk from the bay toward the entrance corridor and continue to the elevator lobby.",
+        "Locate the front keypad immediately before the secured doors leading to M Street.",
+        "For a secured Floor 1 unit, enter your five-digit access code followed by the # key. The secured doors will open after the code is accepted. Never enter the code in this website.",
+        "DM101 to DM106 are outside the secured Floor 1 gate and do not require this keypad. Floor 2 guests proceed by elevator."
+      ],
+      "motionPath": [
+        "BAY_CARTS",
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      "motionMessage": "If you are already in the bay, collect a cart or dolly if needed, continue to the elevator lobby, and use the front keypad before M Street only for a secured Floor 1 unit."
+    },
+    {
+      "id": "elevator-lobby",
+      "number": 4,
+      "title": "In the elevator lobby",
+      "shortTitle": "Elevator lobby",
+      "availableWhenOpen": true,
+      "availableWhenClosed": true,
+      "instructions": [
+        "If you need a cart or dolly, go back to the bay on the left side of the elevator lobby.",
+        "Collect the equipment you need and return to the elevator lobby.",
+        "Locate the front keypad immediately before the secured doors leading to M Street.",
+        "For a secured Floor 1 unit, enter your five-digit access code followed by the # key. The secured doors will open after the code is accepted. Never enter the code in this website.",
+        "DM101 to DM106 are outside the secured Floor 1 gate and do not require this keypad. Floor 2 guests proceed by elevator."
+      ],
+      "motionPath": [
+        "ELEVATOR_LOBBY",
+        "BAY_CARTS",
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      "motionMessage": "Go to the bay for a cart if needed, return to the elevator lobby, and use the front keypad before M Street by entering the five-digit code followed by # only when required."
+    },
+    {
+      "id": "loading-dock-approach",
+      "number": 5,
+      "title": "Truck approaching the loading dock",
+      "shortTitle": "Loading dock approach",
+      "availableWhenOpen": true,
+      "availableWhenClosed": false,
+      "instructions": [
+        "The side vehicle gate is normally closed. Stop at the approved call point near the left end of the building.",
+        "Call the front office using the posted facility contact method. An office associate or authorized staff member must provide access before you drive through the side gate.",
+        "Do not attempt to follow another vehicle through the gate and do not block the driveway while waiting.",
+        "After staff opens the side gate, drive carefully toward the loading dock and position the vehicle safely at the dock.",
+        "Enter the bay through the side door located toward the left side of the bay.",
+        "Open the loading-dock door only after confirming the area is clear and following posted instructions.",
+        "Prepare your cart or dolly, load the items, and proceed to the elevator lobby.",
+        "At the front keypad before the M Street secured doors, enter your five-digit access code followed by the # key only if you have a secured Floor 1 unit. DM101 to DM106 do not require it, and Floor 2 guests proceed by elevator."
+      ],
+      "motionPath": [
+        "SIDE_GATE_CALL",
+        "LOADING_DOCK",
+        "SIDE_DOOR",
+        "BAY_CARTS",
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      "motionMessage": "Call the office at the side-gate access point, wait for authorized staff to open the gate, park at the loading dock, enter the bay, and continue to the elevator lobby."
+    }
+  ],
+  "afterHoursInstructions": [
+    "The front office is currently closed.",
+    "Use only your own approved access method and follow all posted after-hours instructions.",
+    "The side vehicle gate and loading-dock vehicle access require staff authorization. Do not attempt to drive to the loading dock after office hours unless access was arranged in advance.",
+    "For a secured ground-floor unit, use the front keypad immediately before the M Street secured doors. Enter your five-digit access code followed by the # key. Never enter the code in this application.",
+    "DM101 to DM106 are outside the secured Floor 1 gate and do not require that keypad.",
+    "For a second-floor unit, proceed to the elevator. A second ground-floor keypad entry is not required for the Floor 2 route.",
+    "Never share, type, or display your access code in this application."
+  ],
+  "washrooms": [
+    "Two washrooms are located toward the left side of the elevator lobby at the back.",
+    "One washroom is located in the front office and is available during office hours."
+  ],
+  "safetyNotes": [
+    "Follow all posted signs and staff instructions.",
+    "Keep aisles, doors, elevators, and loading areas clear.",
+    "This navigator is for unit wayfinding only and must not be used as an emergency evacuation guide."
+  ],
+  "contact": {
+    "managerPhone": "",
+    "note": "Add an approved public facility number here before enabling the call button. Do not place a private employee number in a public project."
+  },
+  "accessJourneyMap": {
+    "viewBox": {
+      "width": 900,
+      "height": 420
+    },
+    "nodes": [
+      {
+        "id": "SIDE_GATE_CALL",
+        "x": 90,
+        "y": 75,
+        "label": "Side gate call point",
+        "icon": "\u260e"
+      },
+      {
+        "id": "LOADING_DOCK",
+        "x": 330,
+        "y": 75,
+        "label": "Loading dock",
+        "icon": "\u25a3"
+      },
+      {
+        "id": "SIDE_DOOR",
+        "x": 470,
+        "y": 145,
+        "label": "Bay side door",
+        "icon": "\u21aa"
+      },
+      {
+        "id": "OFFICE_APPROACH",
+        "x": 90,
+        "y": 315,
+        "label": "Before office entrance",
+        "icon": "\u25cf"
+      },
+      {
+        "id": "FRONT_OFFICE",
+        "x": 285,
+        "y": 285,
+        "label": "Front office / entrance",
+        "icon": "\u2302"
+      },
+      {
+        "id": "BAY_CARTS",
+        "x": 470,
+        "y": 285,
+        "label": "Bay and carts",
+        "icon": "\u25a4"
+      },
+      {
+        "id": "ELEVATOR_LOBBY",
+        "x": 665,
+        "y": 285,
+        "label": "Elevator lobby",
+        "icon": "\u2195"
+      },
+      {
+        "id": "KEYPAD",
+        "x": 790,
+        "y": 190,
+        "label": "Front keypad before M Street",
+        "icon": "#"
+      },
+      {
+        "id": "SECURE_GATE",
+        "x": 840,
+        "y": 285,
+        "label": "Secured Floor 1 entrance",
+        "icon": "\u25a5"
+      }
+    ],
+    "backgroundLinks": [
+      [
+        "SIDE_GATE_CALL",
+        "LOADING_DOCK"
+      ],
+      [
+        "LOADING_DOCK",
+        "SIDE_DOOR"
+      ],
+      [
+        "SIDE_DOOR",
+        "BAY_CARTS"
+      ],
+      [
+        "OFFICE_APPROACH",
+        "FRONT_OFFICE"
+      ],
+      [
+        "FRONT_OFFICE",
+        "BAY_CARTS"
+      ],
+      [
+        "BAY_CARTS",
+        "ELEVATOR_LOBBY"
+      ],
+      [
+        "ELEVATOR_LOBBY",
+        "KEYPAD"
+      ],
+      [
+        "KEYPAD",
+        "SECURE_GATE"
+      ]
+    ]
+  },
+  "unitNavigationNotes": [
+    "On A, B, C, D, and E Streets, the numbering begins at M Street and runs outward in two halves.",
+    "Floor 1: 101\u2013120 go from M Street toward the left end; 121\u2013146 restart at M Street and go toward the right end.",
+    "Floor 2: 201\u2013220 go from M Street toward the left end; 221\u2013246 restart at M Street and go toward the right end.",
+    "When facing away from M Street along either half, odd-numbered doors are on the left and even-numbered doors are on the right."
+  ]
+}

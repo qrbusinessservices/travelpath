@@ -1,0 +1,54 @@
+Dymon Coventry Smart Navigator — Version 1.3.0
+Designed and developed by Premsingh Padya
+
+Automated verification completed in the build environment:
+
+PASS JSON syntax:
+- data/facility.json
+- data/unit-rules.json
+- data/floor1.json
+- data/floor2.json
+- manifest.webmanifest
+
+PASS Graph configuration:
+- Floor 1 street, split-branch, and walkway node references
+- Floor 2 A–O street, split-branch, right-annex, and walkway references
+- Dijkstra routes to every configured row on both floors
+- Floor 2 includes A–G, H, I, J, K, L, M, N, and O
+- Floor 2 includes two elevator landmarks and the DM area before the elevators
+
+PASS Split numbering:
+- Floor 1 A–E: 101–120 left of M; 121–146 right of M
+- Floor 2 A–G and L: 201–220 toward H; 221–246 toward I
+- Odd/even door pairs share one walking position
+- Odd doors are left and even doors are right when facing outward from M
+
+PASS Floor 2 restrictions:
+- J201–J213 accepted
+- J214 rejected
+- N and O accepted on Floor 2
+- N and O rejected on Floor 1
+- DM2xx search rejected until the exact Floor 2 DM range is supplied
+
+PASS Ottawa aliases:
+- Every configured row on both floors has a friendly Ottawa street alias
+- Spoken directions include both the Ottawa alias and row letter
+
+PASS Entry and access workflow:
+- Five-digit access code followed by # wording
+- Code is referenced only for the physical keypad
+- All four office-hours starting points have animated paths
+- Loading-dock vehicle access remains hidden during ordinary after-hours use
+
+PASS Application structure:
+- JavaScript syntax checks
+- Service-worker asset list
+- Premsingh Padya source attribution
+- Python/Node/PowerShell launcher file presence
+- Live HTTP delivery of index.html and floor2.json
+
+Node test summary: 23 tests passed, 0 failed.
+
+Manual field verification is still required before customer deployment. Confirm the exact
+physical location of every corridor, unit range, elevator, DM area, keypad, gate, washroom,
+bay, loading-dock instruction, and Ottawa street alias with authorized facility management.

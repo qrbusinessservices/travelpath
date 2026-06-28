@@ -1,0 +1,28 @@
+{
+  "name": "Dymon Coventry Smart Navigator by Premsingh Padya",
+  "short_name": "Coventry Nav",
+  "description": "An independent graph-based indoor wayfinding prototype designed and developed by Premsingh Padya.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#b40016",
+  "orientation": "any",
+  "lang": "en-CA",
+  "categories": ["navigation", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

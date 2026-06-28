@@ -1,0 +1,356 @@
+/*
+ * Dymon Coventry Smart Navigator
+ * Designed and developed by Premsingh Padya
+ *
+ * Purpose of this file:
+ * The application may be opened on a front-desk computer, tablet, kiosk, or a
+ * customer's phone. These rules reorganize the same interface without creating
+ * separate mobile and desktop codebases.
+ */
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-panel {
+    position: static;
+    display: grid;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-list {
+    display: flex;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .progress-list li {
+    min-width: max-content;
+  }
+
+  .creator-card {
+    display: none;
+  }
+
+  .route-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .site-header {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 12px;
+  }
+
+  .brand-lockup .eyebrow {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .install-button {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: min(100% - 20px, var(--content-width));
+    margin: 12px auto 20px;
+    gap: 12px;
+  }
+
+  .progress-panel,
+  .content-panel {
+    border-radius: 18px;
+  }
+
+  .progress-panel {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .facility-status-card {
+    padding: 10px 12px;
+  }
+
+  .progress-list {
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .progress-list li {
+    padding: 7px;
+    font-size: 0.78rem;
+  }
+
+  .progress-list li span {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .content-panel {
+    padding: 24px 18px;
+  }
+
+  .step {
+    min-height: 360px;
+  }
+
+  .step-heading {
+    margin-bottom: 22px;
+  }
+
+  .button-grid.two-column,
+  .choice-list {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-card {
+    min-height: 120px;
+  }
+
+  .choice-number {
+    margin-bottom: 14px;
+  }
+
+  .route-header {
+    display: block;
+  }
+
+  .route-header-actions {
+    margin-top: 12px;
+  }
+
+  .map-viewport {
+    min-height: 390px;
+  }
+
+  .route-footer-actions {
+    flex-direction: column;
+  }
+
+  .site-footer {
+    display: block;
+    width: calc(100% - 28px);
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+
+  .site-footer p + p {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .brand-lockup h1 {
+    font-size: 1rem;
+  }
+
+  .header-actions .icon-button:nth-of-type(3) {
+    display: none;
+  }
+
+  .content-panel {
+    padding: 22px 15px;
+  }
+
+  .notice-card {
+    padding: 14px;
+  }
+
+  .route-header-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .route-header-actions button {
+    width: 100%;
+  }
+
+  .map-toolbar {
+    align-items: flex-start;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .site-header {
+    position: static;
+  }
+
+  .app-shell {
+    min-height: auto;
+  }
+
+  .step {
+    min-height: auto;
+  }
+}
+
+
+/* Version 1.7 mobile refinements: larger tap targets, less wasted space, and
+   a floor map that is easier to pan without shrinking signs into unreadable text. */
+@media (max-width: 720px) {
+  .site-header {
+    position: sticky;
+  }
+
+  .app-shell {
+    width: 100%;
+    margin-top: 8px;
+    padding-inline: 8px;
+  }
+
+  .progress-panel {
+    border-radius: 15px;
+    padding: 10px;
+  }
+
+  .content-panel {
+    border-radius: 16px;
+    padding: 20px 14px;
+  }
+
+  .choice-card {
+    min-height: 98px;
+    padding: 15px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .ghost-button {
+    min-height: 50px;
+  }
+
+  .route-layout {
+    gap: 14px;
+  }
+
+  .map-card,
+  .directions-card {
+    border-radius: 15px;
+  }
+
+  .map-toolbar {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    min-width: 100%;
+    padding: 9px 11px;
+  }
+
+  .map-toolbar span {
+    max-width: 230px;
+    line-height: 1.3;
+  }
+
+  .map-viewport {
+    min-height: 420px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+
+  #floorMap {
+    min-width: 570px;
+    min-height: 420px;
+    scroll-snap-align: start;
+  }
+
+  .directions-card {
+    padding: 14px;
+  }
+
+  .destination-badge {
+    position: sticky;
+    top: calc(var(--header-height) + 6px);
+    z-index: 5;
+  }
+
+  .turn-list {
+    gap: 10px;
+  }
+
+  .access-motion-card {
+    border-radius: 17px;
+  }
+
+  .access-motion-viewport {
+    min-height: 265px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+
+  #accessMotionMap {
+    min-width: 620px;
+    min-height: 265px;
+  }
+
+  .access-motion-caption {
+    padding-inline: 15px;
+    font-size: 0.86rem;
+  }
+
+  .access-motion-legend {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .app-shell {
+    padding-inline: 5px;
+  }
+
+  .content-panel {
+    padding: 18px 11px;
+  }
+
+  .route-header h2 {
+    font-size: 1.55rem;
+  }
+
+  .map-toolbar strong {
+    font-size: 0.92rem;
+  }
+
+  .map-toolbar span {
+    font-size: 0.7rem;
+  }
+
+  #floorMap {
+    min-width: 540px;
+  }
+
+  .route-footer-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-inline: -5px;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 5px max(10px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}

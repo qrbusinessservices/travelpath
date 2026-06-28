@@ -1,0 +1,62 @@
+/*
+ * Dymon Coventry Smart Navigator
+ * Designed and developed by Premsingh Padya
+ *
+ * Purpose of this file:
+ * When staff print a calculated route, controls and decorative elements are
+ * removed so the paper contains only the destination, directions, and map.
+ */
+
+@page {
+  size: landscape;
+  margin: 12mm;
+}
+
+body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.site-header,
+.progress-panel,
+.site-footer,
+.route-header-actions,
+.route-footer-actions,
+.map-toolbar button,
+.toast-region,
+.background-grid,
+.compact-notice {
+  display: none !important;
+}
+
+.app-shell,
+.content-panel {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.step:not(#step-route) {
+  display: none !important;
+}
+
+#step-route {
+  display: block !important;
+}
+
+.route-layout {
+  grid-template-columns: 1.5fr 1fr !important;
+}
+
+.map-card,
+.directions-card {
+  break-inside: avoid;
+  box-shadow: none !important;
+}
+
+.map-edge.route {
+  stroke: #b40016 !important;
+  animation: none !important;
+}
